@@ -12,7 +12,7 @@ Three short soldering steps turn a stock AS5600 breakout into the encoder's sens
 {% endhint %}
 
 {% hint style="warning" %}
-**Pad order differs between suppliers.** The drawings use the most common layout (VCC · OUT · GND · DIR on one side). Always follow the labels printed on your board.
+**Pad order differs between suppliers.** The drawings use the most common layout: DIR · SCL · SDA · GPO along one edge, VCC · OUT · GND along the opposite edge. Always follow the labels printed on your board.
 {% endhint %}
 
 {% stepper %}
@@ -31,7 +31,7 @@ On these modules R4 holds the GPO pin low, which interferes with the analog outp
 
 <figure><img src="../.gitbook/assets/asm_e2_dir_gnd.png" alt="Short jumper wire from DIR to GND on the bottom side"><figcaption></figcaption></figure>
 
-Solder a short piece of wire from the **DIR** pad to the **GND** pad. Do it on the **bottom** side of the board (the side without components), so nothing sticks up towards the magnet gear.
+Solder a piece of thin wire from the **DIR** pad to the **GND** pad. They sit on opposite edges, so the wire runs across the board. Do it on the **bottom** side (the side without components) and keep the wire flat against the board, so nothing sticks up towards the magnet gear.
 
 With DIR on GND, the output value rises when the magnet turns clockwise. DIR must never be left floating.
 {% endstep %}

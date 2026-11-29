@@ -215,7 +215,9 @@ def asm_e1_remove_r4():
   \draw[yxaccent, line width=2.2pt] (-1.3,-0.9) -- (1.3,0.9); \draw[yxaccent, line width=2.2pt] (-1.3,0.9) -- (1.3,-0.9);
   \draw[line width=4pt, yxdark, line cap=round] (1.65,-1.65) -- (2.7,-2.7);
 \end{scope}''')
-    b.append(r'\draw[yx leader, -{Stealth[length=2mm]}, {Circle[length=0pt]}-{Stealth[length=2mm]}] (6.2,0.6) -- (5.1,0.6);')
+    rx, ry = P.R4_POS
+    b.append(r'\draw[yxaccent, line width=1.4pt] %s circle (%.3f);' % (c(rx, ry), 1.55 * s))
+    b.append(r'\draw[yx leader, -{Stealth[length=2mm]}] (7.2,2.9) .. controls (6.4,6.4) and %s .. %s;' % (c(rx + 2.5, ry + 6.0), c(rx + 0.9, ry + 1.5)))
     b.append(r'\node[yx note, anchor=north west] at (6.3,-2.2) {\parbox{5.2cm}{\raggedright Find the 0805 resistor marked \textbf{R4} on the silkscreen. Heat both ends and lift it off. Keep it away from the build.}};')
     b.append(r'\node[yx note, anchor=north west] at (-5.2,-5.4) {\parbox{10cm}{Component positions vary between suppliers; use the printed R-numbers on your board.}};')
     write('asm_e1_remove_r4', '\n'.join(b))
@@ -225,12 +227,13 @@ def asm_e2_dir_gnd():
     s = S2
     b = [r'\node[yx badge] (bdg) at (-5.3,6.9) {E2};', r'\node[yx title, right=2.5mm of bdg] {Tie DIR to GND (bottom side)};',
          board2d('bottom', s, highlight=('DIR', 'GND'))]
-    # jumper wire between DIR and GND (bottom view: x mirrored)
-    xg, yg = 6.75, -1.56; xd, yd = 6.75, -4.10
-    b.append(r'\draw[yxblack, line width=3.2pt, line cap=round] %s .. controls %s and %s .. %s;' % (c(xg, yg), c(xg - 1.6, yg - 0.4), c(xd - 1.6, yd + 0.4), c(xd, yd)))
-    b.append(r'\draw[yxterm, line width=1.2pt, line cap=round] %s -- %s; \draw[yxterm, line width=1.2pt, line cap=round] %s -- %s;' % (c(xg - 0.45, yg - 0.1), c(xg, yg), c(xd - 0.45, yd + 0.1), c(xd, yd)))
-    b.append(r'\node[yx label, anchor=west] (j) at (6.2,-0.6) {short wire jumper\\DIR \textrightarrow\ GND};')
-    b.append(r'\draw[yx leader] %s -- (j.west);' % c(xg - 1.1, (yg + yd) / 2))
+    # jumper wire between DIR and GND (bottom view: x mirrored -> GND left, DIR right)
+    xg, yg = -P.PADS_SIG[2][0], P.PADS_SIG[2][1]; xd, yd = -P.PAD_DIR[0], P.PAD_DIR[1]
+    b.append(r'\draw[yxblack, line width=3.2pt, line cap=round, line join=round, rounded corners=%.3fcm] %s -- %s -- %s -- %s -- %s;'
+             % (1.2 * S2, c(xg, yg), c(xg, 5.4), c(9.7, 5.4), c(9.7, yd), c(xd, yd)))
+    b.append(r'\fill[yxterm] %s circle (%.3f); \fill[yxterm] %s circle (%.3f);' % (c(xg, yg), 0.3 * S2, c(xd, yd), 0.3 * S2))
+    b.append(r'\node[yx label, anchor=west] (j) at (6.2,-0.6) {wire jumper across\\the board: DIR \textrightarrow\ GND};')
+    b.append(r'\draw[yx leader] %s -- (j.west);' % c(9.7, -0.6))
     b.append(r'\node[yx tag, anchor=north west] at (-5.2,5.9) {BOTTOM VIEW};')
     b.append(r'\node[yx note, anchor=north west] at (6.2,-2.0) {\parbox{5.2cm}{\raggedright Solder on the bottom (component-free) side so nothing sticks up towards the magnet gear. DIR must never float.}};')
     b.append(r'\node[yx note, anchor=north west] at (-5.2,-5.4) {\parbox{10cm}{Bottom view is mirrored. Pad order follows the common module layout — check your silkscreen.}};')

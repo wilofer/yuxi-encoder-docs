@@ -145,8 +145,13 @@ def magnet(r=1.92, h=2.0, diametric=False):
 
 
 # ---------------------------------------------------------------- AS5600 breakout
-PADS4 = [(-6.75, 3.52, 'VCC'), (-6.75, 0.99, 'OUT'), (-6.75, -1.56, 'GND'), (-6.75, -4.10, 'DIR')]
-PADS3 = [(6.75, 2.72, 'SCL'), (6.75, 0.19, 'SDA'), (6.75, -2.36, 'GPO')]
+# pad rows as on the common module (checked against the shop photo):
+# one edge DIR · SCL · SDA · GPO, opposite edge VCC · OUT · GND
+PADS4 = [(-6.75, -4.10, 'DIR'), (-6.75, -1.56, 'SCL'), (-6.75, 0.99, 'SDA'), (-6.75, 3.52, 'GPO')]
+PADS3 = [(6.75, -2.36, 'VCC'), (6.75, 0.19, 'OUT'), (6.75, 2.72, 'GND')]
+PADS_SIG = PADS3                 # VCC, OUT, GND: the three wired pads
+PAD_DIR = PADS4[0]
+R4_POS = (-3.775, 7.53)
 PADS = PADS4 + PADS3
 MOUNT = [(-8, -8), (8, -8), (8, 8), (-8, 8)]
 RES = [(-3.775, 7.53), (-0.175, 7.53), (3.425, 7.53), (-3.375, -5.58)]
@@ -237,9 +242,9 @@ def wire_paths(exit_len=14.0, spread=True):
     paths = {}
     zb = -4.6
     names = ['VCC', 'OUT', 'GND']
-    for i, (x, y, nm) in enumerate(PADS4[:3]):
+    for i, (x, y, nm) in enumerate(PADS_SIG):
         dy = (i - 1) * 1.6
-        ctrl = [(x, y, zb + 0.2), (x, y, zb - 1.0), (x + 2.0, y * 0.6, zb - 2.2), (-1.5, dy * 0.8, -9.5),
+        ctrl = [(x, y, zb + 0.2), (x, y, zb - 1.0), (x * 0.70, y * 0.6, zb - 2.2), (-1.5, dy * 0.8, -9.5),
                 (-0.5, dy, -13.5), (0.0, dy, -16.5), (1.0 if spread else 0, dy - 3.0, -19.0),
                 (2.0, dy - exit_len * 0.5, -20.0), (2.5, dy - exit_len, -20.2)]
         paths[nm] = smooth_path(ctrl, 90)
@@ -275,9 +280,9 @@ def harness(conn_pos, conn_dir, via=(), x_hint=(0, 0, 1), board_z_bottom=-4.6, w
         out += [(m.transform(Mh), ck) for m, ck in xh_female_3p()]
     pins = [M[:3, :3] @ np.array([x, 0, 6.0]) + M[:3, 3] for x in (-2.5, 0, 2.5)]
     cols = ('red', 'yellow', 'black')
-    for i, (x, y, nm) in enumerate(PADS4[:3]):
+    for i, (x, y, nm) in enumerate(PADS_SIG):
         dy = (i - 1) * 1.5
-        ctrl = [(x, y, board_z_bottom + 0.1), (x, y, board_z_bottom - 0.9), (x + 2.2, y * 0.55, board_z_bottom - 2.0),
+        ctrl = [(x, y, board_z_bottom + 0.1), (x, y, board_z_bottom - 0.9), (x * 0.67, y * 0.55, board_z_bottom - 2.0),
                 (-0.8, dy * 0.8, -9.5), (0.0, dy, -13.0), (0.0, dy, -16.0)]
         ctrl += [tuple(np.asarray(v, float) + np.array([0, dy, 0])) for v in via]
         if not connector:

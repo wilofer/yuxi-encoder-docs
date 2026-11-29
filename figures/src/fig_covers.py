@@ -46,14 +46,15 @@ def cover_electronics():
     flip = Ty(180)
     meshes = [(m.transform(flip), ck) for m, ck in P.as5600_board(z_top=0.0)]
     zb = -1.6
-    for i, ((x, y, nm), col) in enumerate(zip(P.PADS4[:3], ('red', 'yellow', 'black'))):
+    for i, ((x, y, nm), col) in enumerate(zip(P.PADS_SIG, ('red', 'yellow', 'black'))):
         dy = (i - 1) * 1.6
-        ctrl = [(x, y, zb - 0.05), (x, y, zb - 0.9), (x + 2.6, y * 0.55, zb - 1.8), (-1.0, dy * 0.9, zb - 3.2),
+        ctrl = [(x, y, zb - 0.05), (x, y, zb - 0.9), (x * 0.62, y * 0.55, zb - 1.8), (-1.0, dy * 0.9, zb - 3.2),
                 (-1.0, dy, zb - 7), (2.0, dy - 4, zb - 11), (9.0, dy - 12, zb - 12)]
         meshes.append((tube(smooth_path(ctrl, 120), 0.55, 12).transform(flip), col))
-    xg, yg = P.PADS4[2][0], P.PADS4[2][1]; xd, yd = P.PADS4[3][0], P.PADS4[3][1]
-    jctrl = [(xg, yg, zb - 0.05), (xg - 0.9, yg - 0.4, zb - 1.0), (xd - 0.9, yd + 0.4, zb - 1.0), (xd, yd, zb - 0.05)]
-    meshes.append((tube(smooth_path(jctrl, 30), 0.35, 10).transform(flip), 'black'))
+    xg, yg = P.PADS_SIG[2][0], P.PADS_SIG[2][1]; xd, yd = P.PAD_DIR[0], P.PAD_DIR[1]
+    jctrl = [(xg, yg, zb - 0.05), (xg - 0.6, yg - 0.3, zb - 0.6), (xg - 4.0, yg - 1.5, zb - 0.7),
+             (xd + 4.0, yd + 1.5, zb - 0.7), (xd + 0.6, yd + 0.3, zb - 0.6), (xd, yd, zb - 0.05)]
+    meshes.append((tube(smooth_path(jctrl, 60), 0.35, 10).transform(flip), 'black'))
     out('cover_electronics', [Inst(m, PAL[k]) for m, k in meshes], Camera(az=-50, el=34), 0.40)
 
 

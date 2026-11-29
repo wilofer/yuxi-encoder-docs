@@ -33,28 +33,29 @@ def asm_e3_wires():
     meshes = list(board)
     zb = -1.6
     tails = []
-    for i, ((x, y, nm), col) in enumerate(zip(P.PADS4[:3], ('red', 'yellow', 'black'))):
+    for i, ((x, y, nm), col) in enumerate(zip(P.PADS_SIG, ('red', 'yellow', 'black'))):
         dy = (i - 1) * 1.6
-        ctrl = [(x, y, zb - 0.05), (x, y, zb - 0.9), (x + 2.6, y * 0.55, zb - 1.8), (-1.0, dy * 0.9, zb - 3.2),
+        ctrl = [(x, y, zb - 0.05), (x, y, zb - 0.9), (x * 0.62, y * 0.55, zb - 1.8), (-1.0, dy * 0.9, zb - 3.2),
                 (-1.0, dy, zb - 8), (-1.0, dy, zb - 22), (-1.0, dy, zb - 34)]
         path = smooth_path(ctrl, 120)
         meshes.append((tube(path, 0.55, 12).transform(flip), col))
         meshes.append((cylinder(0.95, zb - 0.55, zb, 20, cx=x, cy=y).transform(flip), 'term'))   # solder fillet
         tails.append(np.r_[path[-1]])
-    xg, yg = P.PADS4[2][0], P.PADS4[2][1]; xd, yd = P.PADS4[3][0], P.PADS4[3][1]
-    jctrl = [(xg, yg, zb - 0.05), (xg - 0.9, yg - 0.4, zb - 1.0), (xd - 0.9, yd + 0.4, zb - 1.0), (xd, yd, zb - 0.05)]
-    meshes.append((tube(smooth_path(jctrl, 30), 0.35, 10).transform(flip), 'black'))
+    xg, yg = P.PADS_SIG[2][0], P.PADS_SIG[2][1]; xd, yd = P.PAD_DIR[0], P.PAD_DIR[1]
+    jctrl = [(xg, yg, zb - 0.05), (xg - 0.6, yg - 0.3, zb - 0.6), (xg - 4.0, yg - 1.5, zb - 0.7),
+             (xd + 4.0, yd + 1.5, zb - 0.7), (xd + 0.6, yd + 0.3, zb - 0.6), (xd, yd, zb - 0.05)]
+    meshes.append((tube(smooth_path(jctrl, 60), 0.35, 10).transform(flip), 'black'))
     meshes.append((cylinder(0.9, zb - 0.45, zb, 20, cx=xd, cy=yd).transform(flip), 'term'))
     I = [Inst(m, PAL[ck]) for m, ck in meshes]
     cam = Camera(az=-50, el=34)
     f = Figure('asm_e3_wires', I, cam, scale=0.40, margin=0.8)
     f.render()
     fx = lambda p: tuple((flip @ np.r_[p, 1])[:3])
-    f.add(leader(f, fx((-6.75, 3.52, zb - 0.5)), r'solder joints as close\\to the board as possible', 3.0, 0.9))
+    f.add(leader(f, fx((6.75, -2.36, zb - 0.5)), r'solder joints as close\\to the board as possible', 3.0, 0.9))
     f.add(leader(f, fx((1.5, 0.4, zb - 2.8)), r'bend the wires towards\\the board centre', -3.4, 1.2))
     f.add(leader(f, fx((-1.0, 1.6, zb - 26)), r'3 wires of equal length\\10–30 cm', 1.4, 0.4))
-    f.add(leader(f, fx((-7.6, -2.8, zb - 1.0)), r'DIR–GND jumper\\(step E2)', 2.8, -1.2))
-    for (x, y, nm), col, yy in zip(P.PADS4[:3], ('yxred', 'yxyellow', 'yxblack'), (0, 1, 2)):
+    f.add(leader(f, fx((-3.0, -2.6, zb - 0.7)), r'DIR–GND jumper\\(step E2)', 2.8, -1.2))
+    for (x, y, nm), col, yy in zip(P.PADS_SIG, ('yxred', 'yxyellow', 'yxblack'), (0, 1, 2)):
         pass
     f.add(r'\node[yx tag, anchor=south west] at (%.3f,%.3f) {BOTTOM SIDE UP};' % (f.bounds()[0] + 0.2, f.bounds()[1] + 0.2))
     frame(f, 'E3', 'Solder the three signal wires', 'VCC (red) · OUT (yellow) · GND (black), on the bottom side',
