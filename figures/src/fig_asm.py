@@ -41,11 +41,7 @@ def asm_e3_wires():
         meshes.append((tube(path, 0.55, 12).transform(flip), col))
         meshes.append((cylinder(0.95, zb - 0.55, zb, 20, cx=x, cy=y).transform(flip), 'term'))   # solder fillet
         tails.append(np.r_[path[-1]])
-    xg, yg = P.PADS_SIG[2][0], P.PADS_SIG[2][1]; xd, yd = P.PAD_DIR[0], P.PAD_DIR[1]
-    jctrl = [(xg, yg, zb - 0.05), (xg * 0.91, yg * 0.9, zb - 0.6), (xg * 0.41, yg + (yd - yg) * 0.22, zb - 0.7),
-             (xd * 0.41, yd - (yd - yg) * 0.22, zb - 0.7), (xd * 0.91, yd * 0.93, zb - 0.6), (xd, yd, zb - 0.05)]
-    meshes.append((tube(smooth_path(jctrl, 60), 0.35, 10).transform(flip), 'black'))
-    meshes.append((cylinder(0.9, zb - 0.45, zb, 20, cx=xd, cy=yd).transform(flip), 'term'))
+    # DIR-GND jumper sits on the top side (step E2), so it isn't shown here
     I = [Inst(m, PAL[ck]) for m, ck in meshes]
     cam = Camera(az=-50, el=34)
     f = Figure('asm_e3_wires', I, cam, scale=0.40, margin=0.8)
@@ -54,7 +50,6 @@ def asm_e3_wires():
     f.add(leader(f, fx((-6.75, 2.36, zb - 0.5)), r'solder joints as close\\to the board as possible', 3.0, 0.9))
     f.add(leader(f, fx((1.5, 0.4, zb - 2.8)), r'bend the wires towards\\the board centre', -3.4, 1.2))
     f.add(leader(f, fx((-1.0, 1.6, zb - 26)), r'3 wires of equal length\\10–30 cm', 1.4, 0.4))
-    f.add(leader(f, fx((5.2, 3.5, zb - 0.6)), r'DIR–GND jumper\\(step E2)', -2.4, -1.8))
     for (x, y, nm), col, yy in zip(P.PADS_SIG, ('yxred', 'yxyellow', 'yxblack'), (0, 1, 2)):
         pass
     f.add(r'\node[yx tag, anchor=south west] at (%.3f,%.3f) {BOTTOM SIDE UP};' % (f.bounds()[0] + 0.2, f.bounds()[1] + 0.2))

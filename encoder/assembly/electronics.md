@@ -29,19 +29,25 @@ On these modules R4 holds the GPO pin low, which interferes with the analog outp
 {% step %}
 ### E2 — Tie DIR to GND
 
-<figure><img src="../.gitbook/assets/asm_e2_dir_gnd.png" alt="Wire jumper from DIR to GND across the bottom side"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/asm_e2_dir_gnd.png" alt="Thin wire jumper from DIR to GND routed around the chip on the top side"><figcaption></figcaption></figure>
 
-Solder a piece of thin wire from the **DIR** pad to the **GND** pad. They sit on opposite edges, so the wire runs across the board. Do it on the **bottom** side (the side without components) and keep the wire flat against the board, so nothing sticks up towards the magnet gear.
+Solder a piece of **thin wire** from the **DIR** pad to the **GND** pad on the **top (component) side**. The two pads sit on opposite edges. Route the wire around the chip as shown, never across it, and press it flat against the board.
+
+{% hint style="warning" %}
+**The wire must stay lower than the AS5600 chip in the centre.** The magnet gear spins about 2 mm above the chip. Anything taller than the chip can rub against the gear or push the magnet out of its air gap. Keep the solder joints low, too.
+{% endhint %}
 
 With DIR on GND, the output value rises when the magnet turns clockwise. DIR must never be left floating.
 
-{% hint style="info" %}
-**Alternative: the jumper on the top side.** The underside also carries the three signal wires, so it can get crowded. You can run the jumper on the top (component) side instead. Route it around the chip, not across it.
-{% endhint %}
+<details>
 
-{% hint style="warning" %}
-**On the top side, the wire must stay lower than the AS5600 chip in the centre.** The magnet gear spins about 2 mm above the chip. Anything taller than the chip can rub against the gear or push the magnet out of its air gap. Use thin wire, press it flat against the board, and keep the solder joints low.
-{% endhint %}
+<summary>Reserve option: the jumper on the bottom side</summary>
+
+<figure><img src="../.gitbook/assets/asm_e2_dir_gnd_bottom.png" alt="Wire jumper from DIR to GND across the bottom side"><figcaption></figcaption></figure>
+
+If the top side doesn't work for your board, run the jumper across the bottom side instead. On the bottom it lies where the board is mounted in the housing and shares the space with the three signal wires, so it is only the second choice. Keep it as flat as possible so the board still sits level in its pocket.
+
+</details>
 {% endstep %}
 
 {% step %}

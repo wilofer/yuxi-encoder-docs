@@ -51,10 +51,7 @@ def cover_electronics():
         ctrl = [(x, y, zb - 0.05), (x, y, zb - 0.9), (x * 0.62, y * 0.55, zb - 1.8), (-1.0, dy * 0.9, zb - 3.2),
                 (-1.0, dy, zb - 7), (2.0, dy - 4, zb - 11), (9.0, dy - 12, zb - 12)]
         meshes.append((tube(smooth_path(ctrl, 120), 0.55, 12).transform(flip), col))
-    xg, yg = P.PADS_SIG[2][0], P.PADS_SIG[2][1]; xd, yd = P.PAD_DIR[0], P.PAD_DIR[1]
-    jctrl = [(xg, yg, zb - 0.05), (xg * 0.91, yg * 0.9, zb - 0.6), (xg * 0.41, yg + (yd - yg) * 0.22, zb - 0.7),
-             (xd * 0.41, yd - (yd - yg) * 0.22, zb - 0.7), (xd * 0.91, yd * 0.93, zb - 0.6), (xd, yd, zb - 0.05)]
-    meshes.append((tube(smooth_path(jctrl, 60), 0.35, 10).transform(flip), 'black'))
+    # DIR-GND jumper sits on the top side (step E2), so it isn't shown here
     out('cover_electronics', [Inst(m, PAL[k]) for m, k in meshes], Camera(az=-50, el=34), 0.40)
 
 

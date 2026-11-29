@@ -10,7 +10,7 @@ os.makedirs(DST, exist_ok=True)
 USED = ['ov_hero', 'ov_exploded', 'ov_cutaway', 'ov_signal_chain', 'bom_plate',
         'as_magnet_principle', 'as_block_diagram', 'as_chip_pinout', 'as_breakout_top', 'as_output_curve',
         'pr_plate', 'pr_pause_lower', 'pr_pause_gear24', 'pr_pause_gear12_magnet', 'pr_pause_gear12_bearing',
-        'asm_e1_remove_r4', 'asm_e2_dir_gnd', 'asm_e3_wires', 'asm_mcu_pinout',
+        'asm_e1_remove_r4', 'asm_e2_dir_gnd', 'asm_e2_dir_gnd_bottom', 'asm_e3_wires', 'asm_mcu_pinout',
         'asm_m1_pcb_nuts', 'asm_m2_pcb', 'asm_m3_connector', 'asm_m4_axle', 'asm_m5_gear12', 'asm_m6_spacers', 'asm_m7_upper', 'asm_m8_done',
         'app_pod', 'app_robot_layout', 'app_wiring', 'spec_dimensions', 'spec_max_rpm',
         'icon_lower_part', 'icon_upper_part', 'icon_gear24', 'icon_gear12']

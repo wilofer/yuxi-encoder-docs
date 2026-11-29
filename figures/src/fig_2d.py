@@ -224,10 +224,29 @@ def asm_e1_remove_r4():
 
 
 def asm_e2_dir_gnd():
+    """main option: jumper on the top side, routed around the chip."""
     s = S2
-    b = [r'\node[yx badge] (bdg) at (-5.3,6.9) {E2};', r'\node[yx title, right=2.5mm of bdg] {Tie DIR to GND (bottom side)};',
+    b = [r'\node[yx badge] (bdg) at (-5.3,6.9) {E2};', r'\node[yx title, right=2.5mm of bdg] {Tie DIR to GND (top side)};',
+         board2d('top', s, highlight=('DIR', 'GND'))]
+    xg, yg = P.PADS_SIG[2][0], P.PADS_SIG[2][1]; xd, yd = P.PAD_DIR[0], P.PAD_DIR[1]
+    # DIR -> out to the right edge, down, under the chip (above the lower component row), up the left edge -> GND
+    b.append(r'\draw[yxblack, line width=3.2pt, line cap=round, line join=round, rounded corners=%.3fcm] %s -- %s -- %s -- %s -- %s -- %s;'
+             % (1.2 * S2, c(xd, yd), c(9.5, yd), c(9.5, -5.0), c(-9.5, -5.0), c(-9.5, yg), c(xg, yg)))
+    b.append(r'\fill[yxterm] %s circle (%.3f); \fill[yxterm] %s circle (%.3f);' % (c(xg, yg), 0.3 * S2, c(xd, yd), 0.3 * S2))
+    b.append(r'\node[yx label, anchor=west] (j) at (6.2,1.6) {thin wire jumper around\\the chip: DIR \textrightarrow\ GND};')
+    b.append(r'\draw[yx leader] %s -- (j.west);' % c(9.5, 1.2))
+    b.append(r'\node[yx tag, anchor=north west] at (-5.2,5.9) {TOP VIEW};')
+    b.append(r'\node[yx warn, anchor=north west] at (6.2,0.4) {\parbox{5.4cm}{\raggedright\textbf{\color{yxaccent}!}\enspace Keep the wire and its solder joints \textbf{lower than the chip}. The magnet gear spins about 2 mm above it.}};')
+    b.append(r'\node[yx note, anchor=north west] at (6.2,-1.9) {\parbox{5.4cm}{\raggedright Press the wire flat against the board and route it around the chip, never across it. DIR must never float.}};')
+    b.append(r'\node[yx note, anchor=north west] at (-5.2,-5.4) {\parbox{10cm}{Pad order follows the common module layout — check your silkscreen.}};')
+    write('asm_e2_dir_gnd', '\n'.join(b))
+
+
+def asm_e2_dir_gnd_bottom():
+    """reserve option: jumper on the bottom side."""
+    s = S2
+    b = [r'\node[yx tag] (bdg) at (-4.6,6.9) {RESERVE OPTION};', r'\node[yx title, right=2.5mm of bdg] {DIR to GND on the bottom side};',
          board2d('bottom', s, highlight=('DIR', 'GND'))]
-    # jumper wire between DIR and GND (bottom view: x mirrored -> GND left, DIR right)
     xg, yg = -P.PADS_SIG[2][0], P.PADS_SIG[2][1]; xd, yd = -P.PAD_DIR[0], P.PAD_DIR[1]
     b.append(r'\draw[yxblack, line width=3.2pt, line cap=round, line join=round, rounded corners=%.3fcm] %s -- %s -- %s -- %s -- %s;'
              % (1.2 * S2, c(xg, yg), c(xg, -5.4), c(-9.7, -5.4), c(-9.7, yd), c(xd, yd)))
@@ -235,9 +254,9 @@ def asm_e2_dir_gnd():
     b.append(r'\node[yx label, anchor=west] (j) at (6.2,-0.6) {wire jumper across\\the board: DIR \textrightarrow\ GND};')
     b.append(r'\draw[yx leader] %s -- (j.west);' % c(3.0, -5.4))
     b.append(r'\node[yx tag, anchor=north west] at (-5.2,5.9) {BOTTOM VIEW};')
-    b.append(r'\node[yx note, anchor=north west] at (6.2,-2.0) {\parbox{5.2cm}{\raggedright Solder on the bottom (component-free) side so nothing sticks up towards the magnet gear. DIR must never float.}};')
+    b.append(r'\node[yx note, anchor=north west] at (6.2,-2.0) {\parbox{5.4cm}{\raggedright Use only if the top side doesn’t work for you. On the bottom the jumper lies where the board is mounted, so keep it as flat as possible.}};')
     b.append(r'\node[yx note, anchor=north west] at (-5.2,-5.4) {\parbox{10cm}{Bottom view is mirrored. Pad order follows the common module layout — check your silkscreen.}};')
-    write('asm_e2_dir_gnd', '\n'.join(b))
+    write('asm_e2_dir_gnd_bottom', '\n'.join(b))
 
 
 # ------------------------------------------------------------------ applications (2D)
@@ -348,5 +367,5 @@ def asm_mcu_pinout():
 
 if __name__ == '__main__':
     for fn in [as_chip_pinout, as_breakout_top, as_magnet_principle, as_output_curve, as_block_diagram, ov_signal_chain,
-               asm_e1_remove_r4, asm_e2_dir_gnd, app_robot_layout, app_wiring, asm_mcu_pinout]:
+               asm_e1_remove_r4, asm_e2_dir_gnd, asm_e2_dir_gnd_bottom, app_robot_layout, app_wiring, asm_mcu_pinout]:
         fn()
