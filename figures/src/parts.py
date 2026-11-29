@@ -147,15 +147,17 @@ def magnet(r=1.92, h=2.0, diametric=False):
 # ---------------------------------------------------------------- AS5600 breakout
 # pad rows as on the common module (checked against the shop photo):
 # one edge DIR · SCL · SDA · GPO, opposite edge VCC · OUT · GND
-PADS4 = [(-6.75, -4.10, 'DIR'), (-6.75, -1.56, 'SCL'), (-6.75, 0.99, 'SDA'), (-6.75, 3.52, 'GPO')]
-PADS3 = [(6.75, -2.36, 'VCC'), (6.75, 0.19, 'OUT'), (6.75, 2.72, 'GND')]
+_R180 = lambda p: (-p[0], -p[1]) + tuple(p[2:])      # board turned 180° to match the shop photo
+PADS4 = [_R180(p) for p in [(-6.75, -4.10, 'DIR'), (-6.75, -1.56, 'SCL'), (-6.75, 0.99, 'SDA'), (-6.75, 3.52, 'GPO')]]
+PADS3 = [_R180(p) for p in [(6.75, -2.36, 'VCC'), (6.75, 0.19, 'OUT'), (6.75, 2.72, 'GND')]]
 PADS_SIG = PADS3                 # VCC, OUT, GND: the three wired pads
 PAD_DIR = PADS4[0]
-R4_POS = (-3.775, 7.53)
+R4_POS = _R180((-3.775, 7.53))
 PADS = PADS4 + PADS3
 MOUNT = [(-8, -8), (8, -8), (8, 8), (-8, 8)]
-RES = [(-3.775, 7.53), (-0.175, 7.53), (3.425, 7.53), (-3.375, -5.58)]
-CAPS = [(-0.375, -5.58), (3.025, -5.58)]
+RES = [_R180(p) for p in [(-3.775, 7.53), (-0.175, 7.53), (3.425, 7.53), (-3.375, -5.58)]]
+CAPS = [_R180(p) for p in [(-0.375, -5.58), (3.025, -5.58)]]
+PIN1 = _R180((1.11, -1.82))
 
 
 def as5600_board(z_top=0.0, pads_on='both'):
@@ -171,7 +173,7 @@ def as5600_board(z_top=0.0, pads_on='both'):
             out.append((ring_, 'pad'))
     # SOIC-8 body
     out.append((box(-1.95, -2.45, z_top + 0.25, 1.95, 2.45, z_top + 1.9), 'chip'))
-    out.append((cylinder(0.25, z_top + 1.9, z_top + 1.93, 16, cx=1.11, cy=-1.82), 'term'))
+    out.append((cylinder(0.25, z_top + 1.9, z_top + 1.93, 16, cx=PIN1[0], cy=PIN1[1]), 'term'))
     for sx in (-1, 1):
         for y in (-1.905, -0.635, 0.635, 1.905):
             prof = [(1.95, 0.75), (2.45, 0.75), (2.75, 0.0), (3.1, 0.0), (3.1, 0.18), (2.85, 0.18), (2.55, 0.93), (1.95, 0.93)]

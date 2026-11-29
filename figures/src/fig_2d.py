@@ -35,7 +35,7 @@ def board2d(view='top', s=S2, labels=True, comps=True, label_color='white', high
             for y in (-1.905, -0.635, 0.635, 1.905):
                 L.append(r'\fill[yxterm] %s rectangle %s;' % (c(sx * 1.9, y - 0.2, s), c(sx * 3.1, y + 0.2, s)))
         L.append(r'\filldraw[fill=yxchip, draw=black, line width=0.5pt] %s rectangle %s;' % (c(-1.95, -2.45, s), c(1.95, 2.45, s)))
-        L.append(r'\fill[white!70!yxchip] %s circle (%.3f);' % (c(1.11, -1.82, s), 0.25 * s))
+        L.append(r'\fill[white!70!yxchip] %s circle (%.3f);' % (c(mx * P.PIN1[0], P.PIN1[1], s), 0.25 * s))
         for (x, y) in P.RES:
             L.append(r'\fill[yxterm] %s rectangle %s;' % (c(x - 0.62, y - 1.0, s), c(x + 0.62, y + 1.0, s)))
             L.append(r'\filldraw[fill=yxchip, draw=black, line width=0.3pt] %s rectangle %s;' % (c(x - 0.62, y - 0.6, s), c(x + 0.62, y + 0.6, s)))
@@ -100,9 +100,9 @@ def as_breakout_top():
     b.append(r'\draw[yx ext] %s -- %s; \draw[yx ext] %s -- %s;' % (c(-8 - 1.9, -8), c(-w / 2 - 2.8, -8), c(-8 - 1.9, 8), c(-w / 2 - 2.8, 8)))
     b.append(r'\node[yx label, anchor=west] (n1) at %s {4 × Ø3.55 mounting holes};' % c(w / 2 + 5.2, 9.5))
     b.append(r'\draw[yx leader] %s -- (n1.west);' % c(8 + 1.5, 8 + 0.9))
-    b.append(r'\node[font=\scriptsize\bfseries, text=yxaccent!40!white, fill=yxpcb, inner sep=1pt] at %s {magnet axis};' % c(0, 4.6))
+    b.append(r'\node[font=\scriptsize\bfseries, text=yxaccent!40!white, fill=yxpcb, inner sep=1pt] at %s {magnet axis};' % c(0, -4.6))
     b.append(r'\node[yx label, anchor=west] (n3) at %s {7 pads, 2.54 mm pitch\\rows 13.5 mm apart};' % c(w / 2 + 5.2, -3.0))
-    b.append(r'\draw[yx leader] %s -- (n3.west);' % c(6.75 + 0.9, -2.36))
+    b.append(r'\draw[yx leader] %s -- (n3.west);' % c(6.75 + 0.9, -3.52))
     b.append(r'\node[yx title, anchor=south west] at %s {AS5600 breakout — top view, mm};' % c(-w / 2 - 3.0, h / 2 + 4.0))
     b.append(r'\node[yx note, anchor=north west] at %s {\parbox{9.5cm}{Pad labels show the most common layout. Suppliers differ — always follow the silkscreen on your board.}};' % c(-w / 2 - 3.0, -h / 2 - 4.2))
     write('as_breakout_top', '\n'.join(b))
@@ -217,7 +217,7 @@ def asm_e1_remove_r4():
 \end{scope}''')
     rx, ry = P.R4_POS
     b.append(r'\draw[yxaccent, line width=1.4pt] %s circle (%.3f);' % (c(rx, ry), 1.55 * s))
-    b.append(r'\draw[yx leader, -{Stealth[length=2mm]}] (7.2,2.9) .. controls (6.4,6.4) and %s .. %s;' % (c(rx + 2.5, ry + 6.0), c(rx + 0.9, ry + 1.5)))
+    b.append(r'\draw[yx leader, -{Stealth[length=2mm]}] (6.3,0.2) .. controls (4.6,-0.4) and %s .. %s;' % (c(rx + 3.2, ry + 3.4), c(rx + 1.0, ry + 1.2)))
     b.append(r'\node[yx note, anchor=north west] at (6.3,-2.2) {\parbox{5.2cm}{\raggedright Find the 0805 resistor marked \textbf{R4} on the silkscreen. Heat both ends and lift it off. Keep it away from the build.}};')
     b.append(r'\node[yx note, anchor=north west] at (-5.2,-5.4) {\parbox{10cm}{Component positions vary between suppliers; use the printed R-numbers on your board.}};')
     write('asm_e1_remove_r4', '\n'.join(b))
@@ -230,10 +230,10 @@ def asm_e2_dir_gnd():
     # jumper wire between DIR and GND (bottom view: x mirrored -> GND left, DIR right)
     xg, yg = -P.PADS_SIG[2][0], P.PADS_SIG[2][1]; xd, yd = -P.PAD_DIR[0], P.PAD_DIR[1]
     b.append(r'\draw[yxblack, line width=3.2pt, line cap=round, line join=round, rounded corners=%.3fcm] %s -- %s -- %s -- %s -- %s;'
-             % (1.2 * S2, c(xg, yg), c(xg, 5.4), c(9.7, 5.4), c(9.7, yd), c(xd, yd)))
+             % (1.2 * S2, c(xg, yg), c(xg, -5.4), c(-9.7, -5.4), c(-9.7, yd), c(xd, yd)))
     b.append(r'\fill[yxterm] %s circle (%.3f); \fill[yxterm] %s circle (%.3f);' % (c(xg, yg), 0.3 * S2, c(xd, yd), 0.3 * S2))
     b.append(r'\node[yx label, anchor=west] (j) at (6.2,-0.6) {wire jumper across\\the board: DIR \textrightarrow\ GND};')
-    b.append(r'\draw[yx leader] %s -- (j.west);' % c(9.7, -0.6))
+    b.append(r'\draw[yx leader] %s -- (j.west);' % c(3.0, -5.4))
     b.append(r'\node[yx tag, anchor=north west] at (-5.2,5.9) {BOTTOM VIEW};')
     b.append(r'\node[yx note, anchor=north west] at (6.2,-2.0) {\parbox{5.2cm}{\raggedright Solder on the bottom (component-free) side so nothing sticks up towards the magnet gear. DIR must never float.}};')
     b.append(r'\node[yx note, anchor=north west] at (-5.2,-5.4) {\parbox{10cm}{Bottom view is mirrored. Pad order follows the common module layout — check your silkscreen.}};')
