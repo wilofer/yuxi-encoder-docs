@@ -113,9 +113,9 @@ if __name__ == '__main__':
         layout = [  # (icon, label, qty)
             ('icon_as5600_kit', r'AS5600 breakout\\+ Ø4×2 mm diametric magnet', '1 kit'),
             ('icon_mr106zz', r'Bearing MR106ZZ\\6×10×3 mm', '3 pcs'),
-            ('icon_square_nut', r'M3 square nut\\DIN 562 (low)', '9 used · buy ≈20'),
-            ('icon_m3x20_csk', r'M3×20 countersunk\\DIN 965, Phillips', '4 pcs'),
-            ('icon_m3x12_bh', r'M3×12 button head\\ISO 7380-2, hex', '4 pcs'),
+            ('icon_square_nut', r'M3 square nut', '9 used · buy ≈20'),
+            ('icon_m3x20_csk', r'M3×20 countersunk', '4 pcs'),
+            ('icon_m3x12_bh', r'M3×12 button head', '4 pcs'),
             ('icon_xh_female', r'XH 2.5 mm 3-pin\\housing + crimp contacts', '1 set'),
             ('icon_xh_male', r'XH 3-pin header\\(controller side)', '1 pc'),
             ('icon_wires', r'Hook-up wire\\AWG 22–26, 10–30 cm', '3 colours'),

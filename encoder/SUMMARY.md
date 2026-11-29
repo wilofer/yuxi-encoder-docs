@@ -1,6 +1,7 @@
 # Table of contents
 
 * [YUXI Encoder](README.md)
+* [Quick start](quick-start.md)
 
 ## Before you start
 

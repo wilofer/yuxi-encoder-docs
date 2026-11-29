@@ -81,7 +81,7 @@ def pr_pause_lower():
     for (x, y) in P.HOUSING_SCREWS:
         nuts.append(Inst(P.square_nut().moved([x, y, zc + 6.5]), PAL['steel']))
         arrows.append(((x, y, zc + 5.4), (x, y, -7.2)))
-    labels = [lambda f: leader(f, (6.6 + 2.75, 15.32 + 2.75, zc + 7.4), r'4× M3 square nut\\DIN 562', 1.4, 0.6),
+    labels = [lambda f: leader(f, (6.6 + 2.75, 15.32 + 2.75, zc + 7.4), r'4× M3 square nut', 1.4, 0.6),
               lambda f: leader(f, (19, -9, zc), r'print stopped at\\9.15 mm (layer 91)', 1.0, -1.2)]
     pause_fig('pr_pause_lower', part, zc, nuts, 'Lower part — insert 4 square nuts',
               'Pause at 9.15 mm / layer 91. Bed-facing face: the bottom with four square holes.', labels, arrows=arrows, scale=0.30, cam=Camera(az=-55, el=50))

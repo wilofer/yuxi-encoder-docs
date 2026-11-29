@@ -76,7 +76,7 @@ def asm_m1_pcb_nuts():
     f.add(leader(f, (-19.6, 6, -15), r'underside of the lower part\\(four square pockets)', -1.4, -1.2))
     f.add(r'\node[yx tag, anchor=south east] at (%.3f,%.3f) {VIEW FROM BELOW};' % (f.bounds()[2] - 0.2, f.bounds()[1] + 0.2))
     frame(f, 'M1', 'Square nuts for the PCB screws', 'The four nuts captured during printing are already inside.',
-          [('icon_square_nut.pdf', '4×', 'M3 square nut, DIN 562'), ('icon_lower_part.pdf', '1×', 'lower part (printed)')])
+          [('icon_square_nut.pdf', '4×', 'M3 square nut'), ('icon_lower_part.pdf', '1×', 'lower part (printed)')])
     f.write_tex()
 
 

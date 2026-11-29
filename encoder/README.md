@@ -11,6 +11,10 @@ The encoder is one of the building blocks of the **YUXI Odometry** set: two odom
 
 <figure><img src=".gitbook/assets/ov_hero.png" alt="Assembled YUXI Encoder with its three-wire cable and XH connector"><figcaption><p>The assembled encoder: printed housing, 24-tooth driving gear, and a three-wire cable with an XH plug.</p></figcaption></figure>
 
+{% hint style="success" %}
+**Already have an encoder?** The [Quick start](quick-start.md) has the pinout, the wiring rules and code to read it on one page.
+{% endhint %}
+
 ## Why it was made
 
 The YUXI Encoder was created by **FTC Team UkrainiX #25709** to solve an accessibility problem that Ukrainian *FIRST* Tech Challenge teams face every season.
