@@ -1,6 +1,6 @@
 $schema: https://api.gitbook.com/gitbook-docs.yaml
 site:
-  title: YUXI Encoder
+  title: YUXI Encoder V2
   structure:
     - type: space
       key: encoder
