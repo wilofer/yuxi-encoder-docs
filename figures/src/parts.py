@@ -256,15 +256,23 @@ def frame_from(z_dir, x_hint=(0, 0, 1)):
     return M
 
 
-def harness(conn_pos, conn_dir, via=(), x_hint=(0, 0, 1), board_z_bottom=-4.6, with_board_part=True):
+def harness(conn_pos, conn_dir, via=(), x_hint=(0, 0, 1), board_z_bottom=-4.6, with_board_part=True,
+            connector=True, gap=0.0, sleeve=False, loose_end=None, loose_dir=(0, -1, 0)):
     """Three wires (VCC, OUT, GND) from the PCB underside pads to an XH female
     housing. conn_pos = centre of the housing mating face; conn_dir = direction
     the mating face points (away from the encoder). via = extra control points
-    after leaving the housing window. returns list of (mesh, colorkey)."""
+    after leaving the housing window. returns list of (mesh, colorkey).
+      connector=False -> bare wires ending at loose_end (+ stripped tips), no housing
+      gap>0           -> housing pulled off by `gap` mm along conn_dir; wires end in
+                         crimp contacts (exploded 'insert the contacts' view)
+      sleeve=True     -> heat-shrink sleeve on the bundle behind the contacts"""
     d = np.asarray(conn_dir, float); d /= np.linalg.norm(d)
     M = frame_from(-d, x_hint)            # local +z (wire exit) points back toward the encoder
     M[:3, 3] = conn_pos
-    out = [(m.transform(M), ck) for m, ck in xh_female_3p()]
+    out = []
+    if connector:
+        Mh = M.copy(); Mh[:3, 3] = np.asarray(conn_pos, float) + d * gap
+        out += [(m.transform(Mh), ck) for m, ck in xh_female_3p()]
     pins = [M[:3, :3] @ np.array([x, 0, 6.0]) + M[:3, 3] for x in (-2.5, 0, 2.5)]
     cols = ('red', 'yellow', 'black')
     for i, (x, y, nm) in enumerate(PADS4[:3]):
@@ -272,7 +280,24 @@ def harness(conn_pos, conn_dir, via=(), x_hint=(0, 0, 1), board_z_bottom=-4.6, w
         ctrl = [(x, y, board_z_bottom + 0.1), (x, y, board_z_bottom - 0.9), (x + 2.2, y * 0.55, board_z_bottom - 2.0),
                 (-0.8, dy * 0.8, -9.5), (0.0, dy, -13.0), (0.0, dy, -16.0)]
         ctrl += [tuple(np.asarray(v, float) + np.array([0, dy, 0])) for v in via]
-        approach = pins[i] - d * (-1) * 0 + (-d) * 6.0
-        ctrl += [tuple(approach), tuple(pins[i])]
+        if not connector:
+            ld = np.asarray(loose_dir, float); ld /= np.linalg.norm(ld)
+            end = np.asarray(loose_end, float) + np.array([0, 0, dy * 0.9]) + np.array([dy * 0.6, 0, 0])
+            ctrl += [tuple(end - ld * 5.0), tuple(end)]
+            out.append((tube(smooth_path(ctrl, 140), 0.55, 12), cols[i]))
+            out.append((tube(np.array([end - ld * 0.2, end + ld * 2.4]), 0.30, 10), 'term'))   # stripped tip
+            continue
+        if sleeve:
+            ctrl += [tuple(pins[i] + (-d) * 16.0)]
+        ctrl += [tuple(pins[i] + (-d) * 6.0), tuple(pins[i])]
         out.append((tube(smooth_path(ctrl, 140), 0.55, 12), cols[i]))
+        if gap > 0:   # crimp contact on the wire end, pointing at the housing
+            Mc = M.copy(); Mc[:3, 3] = pins[i]
+            c = box(-0.55, -0.55, -5.0, 0.55, 0.55, 0.0).transform(Mc)       # local -z = toward housing
+            out.append((c, 'term'))
+    if sleeve and connector:
+        prof = [(3.15, 0.0), (3.5, 0.0), (3.5, 6.0), (3.15, 6.0)]
+        sl = revolve_closed(prof, 48)
+        Ms = M.copy(); Ms[:3, 3] = pins[1] + (-d) * 8.0
+        out.append((sl.transform(Ms), 'shrink'))
     return out

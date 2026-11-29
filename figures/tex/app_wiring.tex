@@ -16,9 +16,8 @@
 \node[mod, fill=yxpcb!12, minimum width=3.9cm, text width=2.2cm, align=left] (ex) at (-0.25,2.2) {\textbf{Encoder X}\\\footnotesize AS5600 breakout\hspace*{1.4cm}};
 \node[mod, fill=yxpcb!12, minimum width=3.9cm, text width=2.2cm, align=left] (ey) at (-0.25,-2.2) {\textbf{Encoder Y}\\\footnotesize AS5600 breakout\hspace*{1.4cm}};
 \node[mod, fill=yxblue!10, minimum height=6.6cm, minimum width=3.8cm] (mcu) at (9.5,0) {};
-\node[font=\small\bfseries, anchor=north] at (9.5,3.2) {Pinpoint computer};
-\node[font=\footnotesize, anchor=north] at (9.5,2.75) {Pimoroni Tiny 2350};
-\foreach \n/\y in {3V3/1.6, A1/0.8, A2/0.0, GND/-1.2} {\node[font=\small\bfseries, anchor=west] (p\n) at (7.75,\y) {\n};}
+\node[font=\small\bfseries, anchor=north] at (9.5,3.0) {Pinpoint computer};
+\foreach \n/\y in {3V3/1.6, ADC X/0.8, ADC Y/0.0, GND/-1.2} {\node[font=\small\bfseries, anchor=west] at (7.75,\y) {\n};}
 % XH connectors drawn as small blocks
 \foreach \e/\yy in {x/2.2, y/-2.2} {
   \filldraw[fill=yxlight, draw=yxdark] (3.6,\yy-0.55) rectangle (4.3,\yy+0.55);

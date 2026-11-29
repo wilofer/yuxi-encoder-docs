@@ -31,9 +31,9 @@ A robot uses two pods mounted at **right angles**: one wheel rolls along the rob
 
 ## Wiring to the Pinpoint computer
 
-In the YUXI Odometry set, both encoders plug into the **Pinpoint computer** (a Pimoroni Tiny 2350). Encoder X goes to analog input **A1**, encoder Y to **A2**, and both share its 3.3 V and GND. The Pinpoint computer counts the encoder signals, combines them with its IMU, and reports X, Y and heading to the robot controller over I²C.
+In the YUXI Odometry set, both encoders plug into the **Pinpoint computer**. Encoder X and encoder Y each go to one of its analog inputs, and both share its 3.3 V and GND. The Pinpoint computer counts the encoder signals, combines them with its IMU, and reports X, Y and heading to the robot controller over I²C.
 
-<figure><img src=".gitbook/assets/app_wiring.png" alt="Two encoders wired to the Tiny 2350"><figcaption><p>Two encoders on one Pinpoint computer.</p></figcaption></figure>
+<figure><img src=".gitbook/assets/app_wiring.png" alt="Two encoders wired to the Pinpoint computer"><figcaption><p>Two encoders on one Pinpoint computer.</p></figcaption></figure>
 
 {% hint style="warning" %}
 **3.3 V only.** Power the encoder from the same 3.3 V rail as the ADC that reads it. The output is ratiometric, so a shared rail keeps the reading independent of supply variations.
@@ -41,7 +41,7 @@ In the YUXI Odometry set, both encoders plug into the **Pinpoint computer** (a P
 
 ## Reading it with your own microcontroller
 
-Any microcontroller with a 12-bit ADC can use the encoder directly. Read OUT often enough, take the difference from the previous reading, correct for the wrap-around, and convert to distance. One wheel turn is two magnet turns, so a wheel of diameter *D* moves **π · D / 8192** per count.
+Any microcontroller with a 12-bit ADC can use the encoder directly. Wire it as shown in [Electronics → Connecting to a microcontroller](assembly/electronics.md#connecting-to-a-microcontroller). Read OUT often enough, take the difference from the previous reading, correct for the wrap-around, and convert to distance. One wheel turn is two magnet turns, so a wheel of diameter *D* moves **π · D / 8192** per count.
 
 {% tabs %}
 {% tab title="MicroPython" %}
@@ -49,7 +49,7 @@ Any microcontroller with a 12-bit ADC can use the encoder directly. Read OUT oft
 from machine import ADC, Pin
 import math
 
-adc = ADC(Pin(27))            # OUT -> A1 (GP27) on an RP2040/RP2350 board
+adc = ADC(Pin(27))            # OUT -> GP27 (ADC1) on an RP2040/RP2350 board
 WHEEL_D_MM = 50.0             # your wheel diameter
 MM_PER_COUNT = math.pi * WHEEL_D_MM / 8192   # 2 magnet turns per wheel turn
 

@@ -274,9 +274,8 @@ def app_wiring():
 \node[mod, fill=yxpcb!12, minimum width=3.9cm, text width=2.2cm, align=left] (ex) at (-0.25,2.2) {\textbf{Encoder X}\\\footnotesize AS5600 breakout\hspace*{1.4cm}};
 \node[mod, fill=yxpcb!12, minimum width=3.9cm, text width=2.2cm, align=left] (ey) at (-0.25,-2.2) {\textbf{Encoder Y}\\\footnotesize AS5600 breakout\hspace*{1.4cm}};
 \node[mod, fill=yxblue!10, minimum height=6.6cm, minimum width=3.8cm] (mcu) at (9.5,0) {};
-\node[font=\small\bfseries, anchor=north] at (9.5,3.2) {Pinpoint computer};
-\node[font=\footnotesize, anchor=north] at (9.5,2.75) {Pimoroni Tiny 2350};
-\foreach \n/\y in {3V3/1.6, A1/0.8, A2/0.0, GND/-1.2} {\node[font=\small\bfseries, anchor=west] (p\n) at (7.75,\y) {\n};}
+\node[font=\small\bfseries, anchor=north] at (9.5,3.0) {Pinpoint computer};
+\foreach \n/\y in {3V3/1.6, ADC X/0.8, ADC Y/0.0, GND/-1.2} {\node[font=\small\bfseries, anchor=west] at (7.75,\y) {\n};}
 % XH connectors drawn as small blocks
 \foreach \e/\yy in {x/2.2, y/-2.2} {
   \filldraw[fill=yxlight, draw=yxdark] (3.6,\yy-0.55) rectangle (4.3,\yy+0.55);
@@ -299,7 +298,52 @@ def app_wiring():
     write('app_wiring', b)
 
 
+def asm_mcu_pinout():
+    b = r"""
+\tikzset{mod/.style={draw=yxdark, rounded corners=3pt, line width=0.8pt},
+         w/.style={line width=1.8pt},
+         num/.style={circle, fill=yxaccent, text=white, font=\scriptsize\bfseries, inner sep=0pt, minimum size=4.4mm},
+         pin/.style={font=\small\bfseries, anchor=west}}
+% encoder
+\filldraw[mod, fill=yxhousing!40] (-1.9,-1.9) rectangle (1.6,1.9);
+\node[font=\small\bfseries, anchor=north west] at (-1.75,1.75) {YUXI Encoder};
+\node[font=\scriptsize, text=yxgrey, anchor=north west, align=left] at (-1.75,1.25) {AS5600, R4 removed,\\DIR tied to GND};
+\foreach \t/\y in {VCC/0.6, OUT/-0.15, GND/-1.1} {\node[font=\scriptsize\bfseries, anchor=east] at (1.5,\y) {\t};}
+% XH plug
+\filldraw[fill=yxlight, draw=yxdark, line width=0.6pt, rounded corners=1pt] (1.6,-1.45) rectangle (2.35,0.95);
+\foreach \n/\y in {1/0.6, 2/-0.15, 3/-1.1} {\node[font=\tiny\bfseries, text=yxgrey] at (1.97,\y) {\n};}
+\node[font=\scriptsize, text=yxgrey, anchor=south] at (1.97,1.0) {XH};
+% microcontroller
+\filldraw[mod, fill=yxblue!8] (7.3,-1.9) rectangle (12.2,1.9);
+\node[font=\small\bfseries, anchor=north east] at (12.05,1.75) {Microcontroller};
+\node[pin] at (7.4,0.6) {3.3 V};
+\node[pin] at (7.4,-0.15) {ADC pin};
+\node[font=\scriptsize, text=yxgrey, anchor=west] at (7.4,-0.5) {(analog input)};
+\node[pin] at (7.4,-1.1) {GND};
+\filldraw[fill=white, draw=yxblue, line width=0.7pt, rounded corners=2pt] (9.9,-0.6) rectangle (11.9,0.3);
+\node[font=\scriptsize\bfseries, text=yxblue] at (10.9,-0.15) {ADC};
+\draw[yxblue, line width=0.7pt, -{Stealth[length=1.6mm]}] (9.05,-0.15) -- (9.9,-0.15);
+\draw[yxblue, line width=0.7pt, dashed, -{Stealth[length=1.6mm]}] (8.45,0.6) -| node[pos=0.3, above, font=\scriptsize, text=yxblue] {reference} (10.9,0.3);
+% wires
+\draw[w, yxred] (2.35,0.6) -- (7.3,0.6);
+\draw[w, yxyellow] (2.35,-0.15) -- (7.3,-0.15);
+\draw[w, yxblack] (2.35,-1.1) -- (7.3,-1.1);
+\node[num] at (4.8,0.6) {1};
+\node[num] at (4.8,-0.15) {2};
+\node[num] at (4.8,-1.1) {3};
+\node[num] at (11.6,-1.15) {4};
+\node[font=\scriptsize, text=yxgrey, anchor=east] at (11.3,-1.15) {read $\geq$ 1 kHz};
+% legend
+\node[yx note, anchor=north west, align=left] at (-1.9,-2.25) {\parbox{14cm}{\raggedright
+\textcolor{yxaccent}{\textbf{1}}\enspace 3.3 V only, from the same rail as the ADC reference\qquad
+\textcolor{yxaccent}{\textbf{2}}\enspace an analog-capable pin, one per encoder\\[2pt]
+\textcolor{yxaccent}{\textbf{3}}\enspace common ground with the microcontroller\qquad
+\textcolor{yxaccent}{\textbf{4}}\enspace sample every encoder at least every 1 ms}};
+"""
+    write('asm_mcu_pinout', b)
+
+
 if __name__ == '__main__':
     for fn in [as_chip_pinout, as_breakout_top, as_magnet_principle, as_output_curve, as_block_diagram, ov_signal_chain,
-               asm_e1_remove_r4, asm_e2_dir_gnd, app_robot_layout, app_wiring]:
+               asm_e1_remove_r4, asm_e2_dir_gnd, app_robot_layout, app_wiring, asm_mcu_pinout]:
         fn()

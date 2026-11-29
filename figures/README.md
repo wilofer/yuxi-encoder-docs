@@ -29,9 +29,9 @@ numpy, scipy, pillow, opencv.
 cd figures/src
 python3 fig_icons_bom.py   # component icons + BOM plate
 python3 fig_overview.py    # hero, exploded view, cutaway
-python3 fig_2d.py          # AS5600 diagrams, signal chain, steps E1–E2, applications (2D)
+python3 fig_2d.py          # AS5600 diagrams, signal chain, steps E1–E2, MCU pinout, applications (2D)
 python3 fig_print.py       # print plate + pause figures
-python3 fig_asm.py         # assembly steps E3–E4, M1–M7
+python3 fig_asm.py         # assembly steps E3, M1–M8
 python3 fig_spec_app.py    # odometry pod, dimensions, max-rpm chart
 cd .. && ./build.sh        # compile everything -> out/pdf, out/png, out/svg
 ```
@@ -62,17 +62,18 @@ cd .. && ./build.sh        # compile everything -> out/pdf, out/png, out/svg
 | 5 Assembly — electronics | `asm_e1_remove_r4` | remove R4 |
 | | `asm_e2_dir_gnd` | DIR → GND jumper (bottom view) |
 | | `asm_e3_wires` | solder VCC / OUT / GND wires |
-| | `asm_e4_connector` | XH housing, pin order, heat-shrink, mating header |
+| | `asm_mcu_pinout` | general pinout to a microcontroller + wiring rules 1–4 |
 | 5 Assembly — mechanical | `asm_m1_pcb_nuts` | 4 square nuts into the underside pockets |
-| | `asm_m2_pcb` | board + 4× M3×12, wires through the floor window |
-| | `asm_m3_axle` | lower axle bearing + 24 T gear |
-| | `asm_m4_gear12` | 12 T magnet gear + upper axle bearing |
-| | `asm_m5_spacers` | spacer 1 + 2× spacer 2 |
-| | `asm_m6_upper` | upper part + 4× M3×20 countersunk |
-| | `asm_m7_done` | finished encoder, function check |
+| | `asm_m2_pcb` | board + 4× M3×12, bare wires through the floor window |
+| | `asm_m3_connector` | crimp contacts into the XH housing below the housing, multimeter check |
+| | `asm_m4_axle` | lower axle bearing + 24 T gear |
+| | `asm_m5_gear12` | 12 T magnet gear + upper axle bearing |
+| | `asm_m6_spacers` | spacer 1 + 2× spacer 2 |
+| | `asm_m7_upper` | upper part + 4× M3×20 countersunk |
+| | `asm_m8_done` | finished encoder, function check |
 | 6 Applications | `app_pod` | encoder inside the odometry pod (repo pod assembly) |
 | | `app_robot_layout` | X and Y pods on a robot, Pinpoint computer |
-| | `app_wiring` | two encoders to the Tiny 2350 (3V3 / A1 / A2 / GND) |
+| | `app_wiring` | two encoders to the Pinpoint computer (3V3 / ADC X / ADC Y / GND) |
 | 7 Specifications | `spec_dimensions` | top / front / right views with main dimensions |
 | | `spec_max_rpm` | max. wheel speed without skipping vs. reading interval |
 

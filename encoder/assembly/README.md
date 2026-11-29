@@ -5,7 +5,7 @@ icon: screwdriver-wrench
 
 # Assembly guide
 
-Assembly has two parts. First you prepare and wire the **AS5600 breakout** (soldering). Then you build the **housing** around it (screwdriver only). Do them in this order: the wires have to pass through the floor of the lower part before the board is screwed in.
+Assembly has two parts. First you prepare and wire the **AS5600 breakout** (soldering). Then you build the **housing** around it (screwdriver only). The order is **solder → fix → crimp**: the bare wires pass through the floor of the lower part, the board is screwed in, and only then does the XH connector go on. The connector housing doesn't fit through the floor window.
 
 <figure><img src="../.gitbook/assets/ov_exploded.png" alt="Exploded view of the YUXI Encoder"><figcaption><p>Everything that goes into one encoder.</p></figcaption></figure>
 
@@ -27,7 +27,7 @@ Have the parts from the [Bill of materials](../bill-of-materials.md) laid out:
 
 ## The two parts
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-cover data-type="files"></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><strong>1 · Electronics</strong></td><td>Remove R4, tie DIR to GND, solder three wires and fit the XH connector. Steps E1–E4.</td><td><a href="../.gitbook/assets/cover-electronics.png">cover-electronics.png</a></td><td><a href="electronics.md">electronics.md</a></td></tr><tr><td><strong>2 · Mechanical</strong></td><td>Board, bearings, gears, spacers and the upper part. Steps M1–M7.</td><td><a href="../.gitbook/assets/cover-mechanical.png">cover-mechanical.png</a></td><td><a href="mechanical.md">mechanical.md</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-cover data-type="files"></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><strong>1 · Electronics</strong></td><td>Remove R4, tie DIR to GND, solder three wires. Steps E1–E3, plus wiring to a microcontroller.</td><td><a href="../.gitbook/assets/cover-electronics.png">cover-electronics.png</a></td><td><a href="electronics.md">electronics.md</a></td></tr><tr><td><strong>2 · Mechanical</strong></td><td>Board, XH connector, bearings, gears, spacers and the upper part. Steps M1–M8.</td><td><a href="../.gitbook/assets/cover-mechanical.png">cover-mechanical.png</a></td><td><a href="mechanical.md">mechanical.md</a></td></tr></tbody></table>
 
 ## How to read the drawings
 
