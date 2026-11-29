@@ -30,7 +30,7 @@ The encoder ends in a three-pin XH plug.
 Check the pin order on the controller side: pin 1 VCC, pin 2 OUT, pin 3 GND. Swapping VCC and GND can destroy the sensor.
 {% endhint %}
 
-More detail, including a tip for 5 V boards, is in [Electronics → Connecting to a microcontroller](assembly/electronics.md#connecting-to-a-microcontroller).
+More detail, including a tip for 5 V boards, is in [Connecting to a microcontroller](use/connecting.md).
 
 ## 3. Read it from a microcontroller
 
@@ -86,6 +86,10 @@ void loop() {
 ```
 {% endtab %}
 {% endtabs %}
+
+{% hint style="info" %}
+This loop is the shortest possible version. For timer-based reading, direction, noise, calibration and notes for specific boards, see [Reading the encoder](use/reading.md).
+{% endhint %}
 
 ## 4. Key numbers
 

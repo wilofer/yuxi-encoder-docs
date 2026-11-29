@@ -17,5 +17,7 @@
 
 ## Use
 
+* [Connecting to a microcontroller](use/connecting.md)
+* [Reading the encoder](use/reading.md)
 * [Application examples](applications.md)
 * [Specifications](specifications.md)

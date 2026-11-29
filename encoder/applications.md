@@ -1,5 +1,5 @@
 ---
-description: "Where the encoder is used: odometry pods, X/Y layout on a robot, wiring and reading the signal."
+description: "Where the encoder is used: odometry pods, X/Y layout on a robot and the Pinpoint computer."
 icon: robot
 ---
 
@@ -39,64 +39,9 @@ In the YUXI Odometry set, both encoders plug into the **Pinpoint computer**. Enc
 **3.3 V only.** Power the encoder from the same 3.3 V rail as the ADC that reads it. The output is ratiometric, so a shared rail keeps the reading independent of supply variations.
 {% endhint %}
 
-## Reading it with your own microcontroller
+## Using your own microcontroller
 
-Any microcontroller with a 12-bit ADC can use the encoder directly. Wire it as shown in [Electronics → Connecting to a microcontroller](assembly/electronics.md#connecting-to-a-microcontroller). Read OUT often enough, take the difference from the previous reading, correct for the wrap-around, and convert to distance. One wheel turn is two magnet turns, so a wheel of diameter *D* moves **π · D / 8192** per count.
-
-{% tabs %}
-{% tab title="MicroPython" %}
-```python
-from machine import ADC, Pin
-import math
-
-adc = ADC(Pin(27))            # OUT -> GP27 (ADC1) on an RP2040/RP2350 board
-WHEEL_D_MM = 50.0             # your wheel diameter
-MM_PER_COUNT = math.pi * WHEEL_D_MM / 8192   # 2 magnet turns per wheel turn
-
-last = adc.read_u16() >> 4    # 12-bit reading, 0..4095
-distance_mm = 0.0
-
-while True:
-    now = adc.read_u16() >> 4
-    step = now - last
-    if step > 2048:           # wrapped 0 -> 4095 (moving backwards)
-        step -= 4096
-    elif step < -2048:        # wrapped 4095 -> 0 (moving forwards)
-        step += 4096
-    distance_mm += step * MM_PER_COUNT
-    last = now
-```
-{% endtab %}
-
-{% tab title="Arduino / C++" %}
-```cpp
-const int   PIN_OUT     = A1;
-const float WHEEL_D_MM  = 50.0f;
-const float MM_PER_COUNT = PI * WHEEL_D_MM / 8192.0f;   // 2 magnet turns per wheel turn
-
-int   last;
-float distance_mm = 0;
-
-void setup() {
-  analogReadResolution(12);       // 0..4095
-  last = analogRead(PIN_OUT);
-}
-
-void loop() {
-  int now  = analogRead(PIN_OUT);
-  int step = now - last;
-  if (step >  2048) step -= 4096;   // wrap backwards
-  if (step < -2048) step += 4096;   // wrap forwards
-  distance_mm += step * MM_PER_COUNT;
-  last = now;
-}
-```
-{% endtab %}
-{% endtabs %}
-
-{% hint style="info" %}
-**Read fast enough.** The wrap correction works as long as the magnet turns less than half a revolution between two readings. That is a quarter turn of the wheel. Reading every 1 ms allows more than 15 000 wheel rpm — see [Specifications](specifications.md#maximum-speed-without-skipping).
-{% endhint %}
+The encoder also works on its own with any microcontroller that has an analog input. See [Connecting to a microcontroller](use/connecting.md) for the wiring rules and [Reading the encoder](use/reading.md) for code and the details that matter.
 
 ## Other uses
 

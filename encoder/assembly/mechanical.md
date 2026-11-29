@@ -105,5 +105,5 @@ Check: turn the axle by hand. It should turn **smoothly, without binding**, and 
 {% endstepper %}
 
 {% hint style="success" %}
-**Done.** Plug the XH connector into your controller. The wiring rules are in [Electronics → Connecting to a microcontroller](electronics.md#connecting-to-a-microcontroller), typical setups in [Application examples](../applications.md).
+**Done.** Plug the XH connector into your controller. The wiring rules are in [Connecting to a microcontroller](../use/connecting.md), typical setups in [Application examples](../applications.md).
 {% endhint %}
