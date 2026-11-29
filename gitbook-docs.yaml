@@ -1,0 +1,10 @@
+$schema: https://api.gitbook.com/openapi.yaml#/components/schemas/GitSyncSiteConfig
+site:
+  title: YUXI Encoder
+  structure:
+    - type: space
+      key: encoder
+      title: YUXI Encoder
+      path: encoder
+      content:
+        directory: ./encoder

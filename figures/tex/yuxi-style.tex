@@ -1,0 +1,38 @@
+% ---------------------------------------------------------------
+% YUXI Encoder documentation — shared TikZ style for all figures
+% Palette follows the UKRAINIX logo: navy 0E318B, orange FF9838,
+% cream FFF7DC, pink FDBADE.
+% ---------------------------------------------------------------
+\definecolor{yxaccent}{HTML}{F5841F}   % assembly arrows, highlights
+\definecolor{yxblue}{HTML}{2A56C9}     % secondary accent
+\definecolor{yxdark}{HTML}{0E318B}     % text / badges
+\definecolor{yxgrey}{HTML}{5A6480}     % dimension lines, notes
+\definecolor{yxlight}{HTML}{FFF9E8}    % boxes
+\definecolor{yxhousing}{HTML}{B3C2E2}
+\definecolor{yxgearA}{HTML}{4F73D9}    % 24T driving gear
+\definecolor{yxgearB}{HTML}{FF9838}    % 12T magnet gear
+\definecolor{yxpcb}{HTML}{7E62AE}
+\definecolor{yxred}{HTML}{D7263D}
+\definecolor{yxyellow}{HTML}{E0A800}
+\definecolor{yxblack}{HTML}{38383C}
+\definecolor{yxmagN}{HTML}{D9534F}
+\definecolor{yxmagS}{HTML}{4F7FD9}
+\definecolor{yxok}{HTML}{2E9E5B}
+
+\tikzset{
+  yx arrow/.style={-{Stealth[length=3.2mm,width=2.6mm]}, line width=1.5pt, draw=yxaccent},
+  yx thin arrow/.style={-{Stealth[length=2.2mm,width=1.8mm]}, line width=0.8pt, draw=yxaccent},
+  yx axis/.style={line width=0.45pt, draw=yxaccent!80, dash pattern=on 3.2pt off 1.8pt},
+  yx leader/.style={line width=0.45pt, draw=yxdark!70, {Circle[length=2.2pt]}-},
+  yx label/.style={font=\small, fill=white, draw=yxdark!25, rounded corners=2pt, inner sep=2.6pt, text=yxdark, align=left},
+  yx tag/.style={font=\footnotesize\bfseries, fill=yxdark, text=white, rounded corners=1.5pt, inner sep=2pt},
+  yx qty/.style={font=\small\bfseries, text=yxdark},
+  yx badge/.style={circle, fill=yxdark, text=white, font=\bfseries\Large, minimum size=9mm, inner sep=0pt},
+  yx title/.style={font=\large\bfseries, text=yxdark, anchor=west},
+  yx note/.style={font=\footnotesize, text=yxgrey, align=left},
+  yx box/.style={draw=yxdark!30, fill=yxlight, rounded corners=3pt, line width=0.5pt},
+  yx dim/.style={line width=0.4pt, draw=yxgrey, {Latex[length=1.8mm,width=1.2mm]}-{Latex[length=1.8mm,width=1.2mm]}},
+  yx dimtext/.style={font=\footnotesize, text=yxgrey, fill=white, inner sep=1pt},
+  yx ext/.style={line width=0.3pt, draw=yxgrey!70},
+  yx warn/.style={font=\small, fill=yxaccent!10, draw=yxaccent!60, rounded corners=2pt, inner sep=3pt, text=yxdark, align=left},
+}

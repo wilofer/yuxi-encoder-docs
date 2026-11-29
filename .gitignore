@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+__pycache__/
+figures/out/
+figures/tex/*.aux
+figures/tex/*.log
+figures/tex/*.pdf
