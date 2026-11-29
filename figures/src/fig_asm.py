@@ -146,28 +146,36 @@ def asm_m4_axle():
 BASE2 = BASE + ['brg_axle_low', 'gear24', 'gear24_nut']
 
 
+def grpT(names, T, offset=(0, 0, 0), ghost=False):
+    g = {nm: [(m.transform(T), ck) for m, ck in G[nm]] for nm in names}
+    return S.insts(g, names, offset=offset, ghost=ghost)
+
+
+FLIP = Tt(0, 0, 5.3) @ Tx(180) @ Tt(0, 0, -5.3)      # upper part turned over (top face down)
+UPPER_SET = ['upper', 'gear12', 'magnet', 'brg_magnet_gear', 'brg_axle_up']
+
+
 def asm_m5_gear12():
-    I = grp(BASE2, ghost=True)
-    I += grp(['gear12', 'magnet', 'brg_magnet_gear'], (0, 0, 16))
-    I += grp(['brg_axle_up'], (0, 0, 14))
-    f = Figure('asm_m5_gear12', I, CAM, scale=0.28, margin=0.8)
+    I = grpT(['upper'], FLIP)
+    I += grpT(['gear12', 'magnet', 'brg_magnet_gear'], FLIP, (0, 0, 16))
+    I += grpT(['brg_axle_up'], FLIP, (0, 0, 14))
+    f = Figure('asm_m5_gear12', I, CAM, scale=0.30, margin=0.8)
     f.render()
-    f.add(axis(f, (0, 0, -1), (0, 0, 30)), pre=True)
-    f.add(axis(f, (18, 0, 6), (18, 0, 26)), pre=True)
-    f.add(arrow(f, (0, 0, 15.0), (0, 0, 2.5)))
-    f.add(arrow(f, (18, 0, 19.0), (18, 0, 9.5)))
-    f.add(leader(f, (-6.8, -2, 16 + 3), r'12 T magnet gear over the chip,\\teeth meshed with the 24 T gear', -1.0, -2.6))
-    f.add(leader(f, (23, 0, 14 + 7.5), r'upper axle bearing', 1.4, 0.8))
-    frame(f, 'M5', 'Magnet gear and upper axle bearing', 'Magnet face points down to the AS5600.',
-          [('icon_gear12.pdf', '1×', '12 T gear (magnet + bearing inside)'), ('icon_mr106zz.pdf', '1×', 'bearing MR106ZZ')])
+    f.add(axis(f, (0, 0, 1), (0, 0, 30)), pre=True)
+    f.add(axis(f, (18, 0, 1), (18, 0, 22)), pre=True)
+    f.add(arrow(f, (0, 0, 17.5), (0, 0, 6.5)))
+    f.add(arrow(f, (18, 0, 15.5), (18, 0, 6.0)))
+    f.add(leader(f, (5.5, -2, 16 + 7), r'12 T gear: its bearing goes into the Ø10 bore,\\magnet face up (it faces the sensor later)', 2.4, 0.6, anchor='west'))
+    f.add(leader(f, (23, 0, 14 + 3), r'second bearing into the\\other Ø10 bore', 1.4, 0.8))
+    f.add(leader(f, (-22.5, 8, 1.0), r'upper part turned over,\\inside facing up', -1.0, -1.2, anchor='north east'))
+    frame(f, 'M5', 'Gear and bearing into the upper part', 'Both bearings are a press fit, so the parts stay in place when you turn it back.',
+          [('icon_upper_part.pdf', '1×', 'upper part (printed)'), ('icon_gear12.pdf', '1×', '12 T gear (magnet + bearing inside)'),
+           ('icon_mr106zz.pdf', '1×', 'bearing MR106ZZ')], box_w=6.4)
     f.write_tex()
 
 
-BASE3 = BASE2 + ['gear12', 'magnet', 'brg_magnet_gear', 'brg_axle_up']
-
-
 def asm_m6_spacers():
-    I = grp(BASE3, ghost=True)
+    I = grp(BASE2, ghost=True)
     I += grp(['spacer1', 'spacer2a', 'spacer2b'], (0, 0, 9))
     f = Figure('asm_m6_spacers', I, CAM, scale=0.28, margin=0.8)
     f.render()
@@ -175,49 +183,62 @@ def asm_m6_spacers():
         f.add(axis(f, (x, y, 0 if x > 0 else 6), (x, y, 17)), pre=True)
     f.add(leader(f, (-11.6, 12, 6.8 + 9), r'spacer 1 on the left flange', 1.0, 1.4))
     f.add(leader(f, (6.6 + 3, -15.32, 0.8 + 9), r'spacer 2 on both right-hand\\screw holes (×2)', 1.6, -0.6))
+    f.add(leader(f, (30.5, -5, 3), r'24 T gear only rests on its bearing —\\it is not fixed yet', 1.0, -1.0))
     f.add(arrow(f, (-15.6, 0, 6 + 9 - 0.5), (-15.6, 0, 7.4)))
     for yy in (-15.32, 15.32):
         f.add(arrow(f, (6.6, yy, 9 - 0.5), (6.6, yy, 1.4), style='yx thin arrow'))
-    frame(f, 'M6', 'Place the spacers', 'They set the 0.8 mm gap between the two housing halves.',
+    frame(f, 'M6', 'Spacers on the lower part', 'They set the 0.8 mm gap between the two housing halves.',
           [('icon_spacer1.pdf', '1×', 'spacer 1'), ('icon_spacer2.pdf', '2×', 'spacer 2')])
     f.write_tex()
 
 
-BASE4 = BASE3 + ['spacer1', 'spacer2a', 'spacer2b']
+BASE4 = BASE2 + ['spacer1', 'spacer2a', 'spacer2b']
 
 
 def asm_m7_upper():
     I = grp(BASE4, ghost=True)
-    I += grp(['upper'], (0, 0, 16))
+    I += grp(UPPER_SET, (0, 0, 16))
     I += grp(['h_screw%d' % i for i in range(4)], (0, 0, 34))
     f = Figure('asm_m7_upper', I, CAM, scale=0.26, margin=0.8)
     f.render()
     for (x, y) in P.HOUSING_SCREWS:
         f.add(axis(f, (x, y, -6), (x, y, 34 + 9.8 - 20)), pre=True)
-    f.add(axis(f, (0, 0, 9), (0, 0, 16 + 9.8)), pre=True)
-    f.add(axis(f, (18, 0, 9), (18, 0, 16 + 9.8)), pre=True)
+    f.add(axis(f, (0, 0, 2), (0, 0, 16 + 1)), pre=True)
+    f.add(axis(f, (18, 0, 6), (18, 0, 16 + 6)), pre=True)
     f.add(arrow(f, (-22.5, 0, 16 + 4), (-22.5, 0, 12)))
     f.add(arrow(f, (-15.6, -15.32, 34 + 9.8 + 6.5), (-15.6, -15.32, 34 + 9.8 + 1.0)))
-    f.add(leader(f, (25.0, 0, 16 + 8), r'both bearings slide into\\the Ø10 bores', 1.4, 0.6))
+    f.add(leader(f, (25.0, 0, 16 + 8), r'turn the upper part back over:\\12 T gear meshes with the 24 T gear,\\the bearing sits on the 24 T gear', 1.4, 0.6))
     f.add(leader(f, (6.6, 15.32, 34 + 9.8), r'4× M3×20 countersunk —\\tighten evenly, crosswise', 1.6, 0.6))
+    x0, y0, x1, y1 = f.bounds()
     frame(f, 'M7', 'Close the housing', 'Screws go into the nuts captured in the lower part.',
-          [('icon_upper_part.pdf', '1×', 'upper part (printed)'), ('icon_m3x20_csk.pdf', '4×', 'M3×20 countersunk')])
+          [('icon_m3x20_csk.pdf', '4×', 'M3×20 countersunk')])
+    f.add(r'\node[yx warn, anchor=north west] at (%.3f,%.3f) {\parbox{4.6cm}{\raggedright\textbf{\color{yxaccent}!}\enspace The 24 T gear is still loose between its two bearings. The axle fixes it in M8.}};' % (x0 - 5.2, y1 - 2.8))
     f.write_tex()
 
 
 def asm_m8_done():
-    names = [k for k in G if not k.startswith('wire')]
-    I = grp(names)
+    names = [k for k in G if not k.startswith('wire') and k not in ('gear24', 'gear24_nut')]
+    I = grp(names, ghost=True)
+    Rg = Tt(18, 0, 0) @ Tz(-90) @ Tt(-18, 0, 0)          # gear turned so the screw hole faces out (+x)
+    I += grpT(['gear24', 'gear24_nut'], Rg)
     hz = P.harness(conn_pos=(4, -36, -21), conn_dir=(0, -1, 0), via=[(1.0, -6, -19.5), (2.5, -16, -21)])
-    I += [Inst(m, PAL[ck]) for m, ck in hz]
-    f = Figure('asm_m8_done', I, CAM, scale=0.28, margin=0.8)
+    I += [Inst(m, mix(PAL[ck], '#FFFFFF', 0.62), lw_scale=0.75, edge_color='#8D97B3') for m, ck in hz]
+    axle = cylinder(3.0, -44, -16, 48, cx=18, cy=0)
+    I += [Inst(axle, PAL['steel'])]
+    ss = cylinder(1.5, 0, 6, 28).transform(Ty(90)).moved([33.0, 0, 3.05])   # M3x6 set screw along x
+    I += [Inst(ss, PAL['screw_bh'])]
+    f = Figure('asm_m8_done', I, CAM, scale=0.26, margin=0.8)
     f.render()
-    a0 = f.P(18, 0, 7.5)
-    f.add(r'\draw[yx thin arrow, draw=yxblue, line width=1.2pt] (%.3f,%.3f) ++(-1.6,0.35) arc[start angle=160, end angle=20, x radius=1.7, y radius=0.6];' % a0)
-    f.add(leader(f, (31, 0, 3), r'turn by hand: smooth,\\no binding', 1.2, 0.8))
+    f.add(axis(f, (18, 0, -16), (18, 0, 14)), pre=True)
+    f.add(axis(f, (33, 0, 3.05), (20.5, 0, 3.05)), pre=True)
+    f.add(arrow(f, (18, 0, -14), (18, 0, -5)))
+    f.add(arrow(f, (44, 0, 3.05), (40, 0, 3.05)))
+    f.add(leader(f, (21, 0, -32), r'6 mm axle: up through the lower bearing,\\the 24 T gear and the upper bearing', 1.2, -0.4))
+    f.add(leader(f, (36, 0, 4.4), r'turn the gear until the side hole faces out,\\M3 set screw into the captured nut —\\tighten with a 1.5 mm hex key', 0.8, 1.6))
     x0, y0, x1, y1 = f.bounds()
-    f.add(check(x0 - 5.2, y1 - 0.4, r'The magnet gear turns twice for every turn of the 24-tooth gear. Connect the XH plug to the controller.', width=4.6))
-    f.add(badge(x0 - 4.75, y1 + 0.9, 'M8', 'Finished encoder', 'Ready to mount on the 6 mm wheel axle.'))
+    f.add(badge(x0 - 4.75, y1 + 0.9, 'M8', 'Insert and fix the axle', 'This fixes the 24 T gear. Then check the encoder.'))
+    f.add(partsbox(x0 - 5.2, y1 - 0.4, [(None, '1×', '6 mm wheel axle'), (None, '1×', 'M3 set screw, 5–6 mm')]))
+    f.add(check(x0 - 5.2, y1 - 3.2, r'Turn the axle by hand: smooth, no binding. The magnet gear turns twice for every axle turn.', width=4.6))
     f.write_tex()
 
 

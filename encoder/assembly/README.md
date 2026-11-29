@@ -23,11 +23,12 @@ Have the parts from the [Bill of materials](../bill-of-materials.md) laid out:
 | 3 wires, 10–30 cm (red, yellow, black) | 4 × M3 × 12 button-head screw |
 | XH 3-pin female housing + 3 contacts | 2 × MR106ZZ bearing (the third is already in the magnet gear) |
 | Heat-shrink tubing | 4 × M3 × 20 countersunk screw |
+| | 1 × M3 set screw, 5–6 mm + the 6 mm wheel axle |
 | | Printed parts: lower, upper, spacers, both gears |
 
 ## The two parts
 
-<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-cover data-type="files"></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><strong>1 · Electronics</strong></td><td>Remove R4, tie DIR to GND, solder three wires. Steps E1–E3, plus wiring to a microcontroller.</td><td><a href="../.gitbook/assets/cover-electronics.png">cover-electronics.png</a></td><td><a href="electronics.md">electronics.md</a></td></tr><tr><td><strong>2 · Mechanical</strong></td><td>Board, XH connector, bearings, gears, spacers and the upper part. Steps M1–M8.</td><td><a href="../.gitbook/assets/cover-mechanical.png">cover-mechanical.png</a></td><td><a href="mechanical.md">mechanical.md</a></td></tr></tbody></table>
+<table data-view="cards"><thead><tr><th></th><th></th><th data-hidden data-card-cover data-type="files"></th><th data-hidden data-card-target data-type="content-ref"></th></tr></thead><tbody><tr><td><strong>1 · Electronics</strong></td><td>Remove R4, tie DIR to GND, solder three wires. Steps E1–E3, plus wiring to a microcontroller.</td><td><a href="../.gitbook/assets/cover-electronics.png">cover-electronics.png</a></td><td><a href="electronics.md">electronics.md</a></td></tr><tr><td><strong>2 · Mechanical</strong></td><td>Board, XH connector, gears and bearings, spacers, upper part and the axle. Steps M1–M8.</td><td><a href="../.gitbook/assets/cover-mechanical.png">cover-mechanical.png</a></td><td><a href="mechanical.md">mechanical.md</a></td></tr></tbody></table>
 
 ## How to read the drawings
 

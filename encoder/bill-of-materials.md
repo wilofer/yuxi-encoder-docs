@@ -24,6 +24,7 @@ Click a card to open the shop page used for the YUXI prototype. Any part with th
 | [Square nut](https://fixpro.ua/gajka-kvadratna-nyzka-m-3-din562-1000sht-upak-15) | M3, DIN 562 | 9 (buy ~20) |
 | [Countersunk screw](https://fixpro.ua/din965-gvint-m3h20-potgl-cb-ph-1000shtupak-1) | M3 × 20, DIN 965 | 4 |
 | [Button-head screw](https://fixpro.ua/iso7380-2-gvynt-m3h12-npkr-gl-10-9-cb-inb-2177-312) | M3 × 12, ISO 7380-2 | 4 |
+| Set screw | M3 × 5 or M3 × 6, ISO 4026 (hex socket, flat point). Fixes the 24-tooth gear to the axle | 1 |
 | XH connector | JST XH 2.5 mm pitch, 3-pin: female housing (XHP-3) + contacts; male header (B3B-XH) for the controller | 1 set |
 | Hook-up wire | AWG 22–26, red / yellow / black | 3 × 10–30 cm |
 | Heat-shrink tubing | assorted | — |
@@ -81,6 +82,7 @@ All STL files are in the [`stl/pod v2`](https://github.com/wilofer/yuxi-odometry
 
 * Phillips screwdriver (PH1) for the countersunk screws
 * Hex key for the M3 button-head screws
+* 1.5 mm hex key for the set screw on the axle
 * 5.5 mm wrench or nut driver to hold nuts
 * Pliers
 * 3D printer that can pause mid-print (G-code `M601`)

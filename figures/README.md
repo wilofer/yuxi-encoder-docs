@@ -67,10 +67,10 @@ cd .. && ./build.sh        # compile everything -> out/pdf, out/png, out/svg
 | | `asm_m2_pcb` | board + 4× M3×12, bare wires through the floor window |
 | | `asm_m3_connector` | crimp contacts into the XH housing below the housing, multimeter check |
 | | `asm_m4_axle` | lower axle bearing + 24 T gear |
-| | `asm_m5_gear12` | 12 T magnet gear + upper axle bearing |
+| | `asm_m5_gear12` | 12 T gear + upper axle bearing into the upper part (turned over) |
 | | `asm_m6_spacers` | spacer 1 + 2× spacer 2 |
-| | `asm_m7_upper` | upper part + 4× M3×20 countersunk |
-| | `asm_m8_done` | finished encoder, function check |
+| | `asm_m7_upper` | upper part with gear + bearing onto the lower part, 4× M3×20 |
+| | `asm_m8_done` | 6 mm axle through both bearings + gear, M3 set screw, check |
 | 6 Applications | `app_pod` | encoder inside the odometry pod (repo pod assembly) |
 | | `app_robot_layout` | X and Y pods on a robot, Pinpoint computer |
 | | `app_wiring` | two encoders to the Pinpoint computer (3V3 / ADC X / ADC Y / GND) |

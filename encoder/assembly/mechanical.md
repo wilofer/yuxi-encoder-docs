@@ -1,5 +1,5 @@
 ---
-description: "Build the housing: PCB nuts, board, XH connector, bearings, gears, spacers and the upper part."
+description: "Build the housing: PCB nuts, board, XH connector, gears and bearings, spacers, upper part and the 6 mm axle."
 icon: gears
 ---
 
@@ -54,43 +54,56 @@ Check with a multimeter before you close the housing. Probe the pads from the to
 
 1. Press an **MR106ZZ bearing** into the round seat at the gear end of the lower part.
 2. Place the **24-tooth driving gear** on top of the bearing, bore aligned with the bearing.
+
+The 24-tooth gear only rests on the bearing. It isn't fixed to anything yet; the axle does that in step M8.
 {% endstep %}
 
 {% step %}
-### M5 — Magnet gear and upper axle bearing
+### M5 — Gear and bearing into the upper part
 
-<figure><img src="../.gitbook/assets/asm_m5_gear12.png" alt="12-tooth magnet gear over the chip, upper axle bearing on the 24-tooth gear"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/asm_m5_gear12.png" alt="Upper part turned over; 12-tooth gear and a bearing pressed into its two bores"><figcaption></figcaption></figure>
 
-1. Place the **12-tooth magnet gear** over the chip, flat (magnet) side down, and mesh its teeth with the 24-tooth gear.
-2. Put the second **MR106ZZ bearing** on top of the 24-tooth gear.
+1. Turn the **upper part** over, inside facing up.
+2. Push the bearing of the **12-tooth magnet gear** into its Ø10 bore. The magnet face points up now; it will face the sensor once the part is turned back.
+3. Press the second **MR106ZZ bearing** into the other Ø10 bore, above where the 24-tooth gear will be.
+
+Both are a press fit, so they stay in place when you turn the upper part back over.
 {% endstep %}
 
 {% step %}
-### M6 — Place the spacers
+### M6 — Spacers on the lower part
 
-<figure><img src="../.gitbook/assets/asm_m6_spacers.png" alt="Spacer 1 on the left flange, two spacer 2 washers on the right screw holes"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/asm_m6_spacers.png" alt="Spacer 1 on the left flange, two spacer 2 washers on the right screw holes of the lower part"><figcaption></figcaption></figure>
 
-Lay **spacer 1** on the left flange. Put one **spacer 2** washer on each of the two right-hand screw holes. They set the 0.8 mm gap between the housing halves.
+Lay **spacer 1** on the left flange of the lower part. Put one **spacer 2** washer on each of the two right-hand screw holes. They set the 0.8 mm gap between the housing halves.
 {% endstep %}
 
 {% step %}
 ### M7 — Close the housing
 
-<figure><img src="../.gitbook/assets/asm_m7_upper.png" alt="Upper part lowered over both bearings, four countersunk screws"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/asm_m7_upper.png" alt="Upper part with gear and bearing lowered onto the lower part, four countersunk screws"><figcaption></figcaption></figure>
 
-1. Lower the **upper part** so that both bearings (the axle bearing and the bearing on the magnet gear) slide into its Ø10 bores.
+1. Turn the upper part, with its gear and bearing, back over and lower it onto the lower part. The 12-tooth gear meshes with the 24-tooth gear, and the upper bearing sits on top of the 24-tooth gear.
 2. Drive **4 × M3 × 20 countersunk screws** into the nuts captured in the lower part. Tighten them evenly, in a cross pattern.
+
+{% hint style="warning" %}
+At this stage the 24-tooth gear is **not fixed** to the construction. It just sits loose between its two bearings until the axle goes in.
+{% endhint %}
 {% endstep %}
 
 {% step %}
-### M8 — Check the finished encoder
+### M8 — Insert and fix the 6 mm axle
 
-<figure><img src="../.gitbook/assets/asm_m8_done.png" alt="Finished YUXI Encoder"><figcaption></figcaption></figure>
+<figure><img src="../.gitbook/assets/asm_m8_done.png" alt="6 mm axle pushed up through both bearings and the 24-tooth gear, set screw into the gear"><figcaption></figcaption></figure>
 
-Turn the 24-tooth gear by hand. It should turn **smoothly, without binding**, and the magnet gear should make **two turns for every turn** of the 24-tooth gear.
+1. Push the **6 mm wheel axle** up through the lower bearing, the bore of the 24-tooth gear and the upper bearing.
+2. Turn the gear until the small hole in its side faces out of the housing.
+3. Screw an **M3 set screw** (5–6 mm long) into the nut captured in the gear, and tighten it onto the axle with a **1.5 mm hex key**.
+
+Check: turn the axle by hand. It should turn **smoothly, without binding**, and the magnet gear should make **two turns for every turn** of the axle.
 {% endstep %}
 {% endstepper %}
 
 {% hint style="success" %}
-**Done.** Slide the encoder onto the 6 mm wheel axle, clamp the 24-tooth gear to it, and plug the XH connector into your controller. The wiring rules are in [Electronics → Connecting to a microcontroller](electronics.md#connecting-to-a-microcontroller), typical setups in [Application examples](../applications.md).
+**Done.** Plug the XH connector into your controller. The wiring rules are in [Electronics → Connecting to a microcontroller](electronics.md#connecting-to-a-microcontroller), typical setups in [Application examples](../applications.md).
 {% endhint %}
